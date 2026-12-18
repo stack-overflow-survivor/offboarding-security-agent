@@ -1,17 +1,3 @@
----
-title: Employee Offboarding Security Agent
-emoji: 🔒
-colorFrom: red
-colorTo: indigo
-sdk: gradio
-sdk_version: 5.9.1
-app_file: app.py
-pinned: false
-license: mit
-short_description: Automated employee offboarding with zero-touch security revocation
-python_version: "3.10"
----
-
 # Offboarding Security Agent
 
 Automates employee offboarding by revoking accounts transferring files and sending compliance audit reports.
