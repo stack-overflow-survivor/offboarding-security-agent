@@ -12,113 +12,40 @@ short_description: Automated employee offboarding with zero-touch security revoc
 python_version: "3.10"
 ---
 
-# 🔒 Employee Offboarding Security Agent
+# Offboarding Security Agent
 
-> 🔗 **[Live n8n Workflow](https://aravind5.app.n8n.cloud/workflow/4RedIMdEj6sEOk0P)**
+Automates employee offboarding by revoking accounts transferring files and sending compliance audit reports.
 
-An n8n-powered automation agent that handles the full employee offboarding lifecycle — revoking access, transferring files, generating audit reports, and notifying compliance teams — with zero manual steps.
+**Status:** Working prototype | **Stack:** Python, Gradio, OpenAI | **Run:** `python app.py`
+
+[What It Does](#what-it-does) · [Supported Systems](#supported-systems) · [Project Structure](#project-structure)
 
 ## What It Does
 
-HR triggers offboarding for a departing employee and the agent automatically:
-
-1. **Revokes Google Workspace access** — suspends the account and blocks sign-in
-2. **Deactivates Slack account** — removes from all channels and workspaces
-3. **Removes GitHub org membership** — revokes repos, teams, and SSH keys
-4. **Transfers Google Drive files** — moves all files to the manager's Drive
-5. **Generates an offboarding audit report** — full timeline with compliance flags
-6. **Sends compliance confirmation email** — notifies IT Security and Legal teams
-
-## n8n Workflow Architecture
-
-```mermaid
-flowchart TD
-    A[HR Trigger\nWebhook / Form] --> B[Validate Employee\nData]
-    B --> C{Risk Level\nAssessment}
-    C -->|HIGH| D[Immediate\nRevocation]
-    C -->|MEDIUM| E[Scheduled\nRevocation]
-    C -->|LOW| F[Standard\nOffboarding]
-    D --> G[Google Workspace\nSuspend Account]
-    E --> G
-    F --> G
-    G --> H[Slack\nDeactivate User]
-    H --> I[GitHub\nRemove from Org]
-    I --> J[Google Drive\nTransfer Files to Manager]
-    J --> K[Additional Systems\nSalesforce / Jira / AWS / Figma]
-    K --> L[Generate\nAudit Report]
-    L --> M[Send Email\nIT Security]
-    L --> N[Send Email\nLegal / Compliance]
-    M --> O[Log to\nCompliance Database]
-    N --> O
-    O --> P[Offboarding\nComplete ✅]
-```
-
-## Setup Instructions
-
-### 1. Clone or fork this Space
-
-```bash
-git clone https://huggingface.co/spaces/your-username/employee-offboarding-security-agent
-cd employee-offboarding-security-agent
-```
-
-### 2. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Configure Secrets
-
-In your Hugging Face Space settings, add the following secret:
-
-| Secret Name | Description | Required |
-|---|---|---|
-| `OPENAI_API_KEY` | OpenAI API key for GPT-4o-mini | Yes (for Tab 2) |
-
-Navigate to: **Space Settings → Variables and Secrets → New Secret**
-
-### 4. Run locally
-
-```bash
-python app.py
-```
-
-### 5. Deploy to HF Spaces
-
-Push to your Space repository — it will build and deploy automatically.
-
-## n8n Integration
-
-To connect this UI to a real n8n workflow:
-
-1. Import the offboarding workflow JSON into your n8n instance
-2. Configure credentials: Google Workspace, Slack, GitHub, SMTP
-3. Set the webhook URL in the `N8N_WEBHOOK_URL` environment variable
-4. The "Run Offboarding" tab will POST to your n8n webhook
+* **Scenario intake**: Collects employee, manager, department, and last working day inputs in Gradio.
+* **Access removal**: Models revocation for workspace, chat, and code hosting accounts.
+* **File transfer**: Models moving employee files to the manager.
+* **Audit reporting**: Produces an offboarding timeline and compliance summary for review.
 
 ## Supported Systems
 
-| System | Action |
-|---|---|
-| Google Workspace | Suspend account, revoke OAuth tokens |
-| Slack | Deactivate user, remove from channels |
-| GitHub | Remove org membership, revoke SSH keys |
-| Google Drive | Transfer all files to manager |
-| Salesforce | Reassign opportunities and contacts |
-| Jira | Reassign open tickets |
-| AWS | Deactivate IAM user, revoke access keys |
-| Figma | Remove from org and projects |
-| Notion | Remove workspace membership |
+* **Google Workspace**: Account suspension and file transfer steps.
+* **Slack**: Account deactivation steps.
+* **GitHub**: Organization membership removal steps.
 
-## Compliance Features
+## Project Structure
 
-- **SOX compliance** audit logging for Finance department employees
-- **GDPR data handling** documentation for all offboardings
-- **Elevated security** protocol for admin and C-suite departures
-- **CRM handoff** for Sales and Customer Success roles
-- Full **immutable audit trail** with timestamps
+```text
+offboarding-security-agent/
+  app.py
+  requirements.txt
+  README.md
+```
 
-## License
+## Setup Notes
 
-MIT
+Install the packages in `requirements.txt`, set required secrets in the environment or Space settings, then run `python app.py`.
+
+Built by Aravind Kumar. More systems at github.com/stack-overflow-survivor
+
+Part of a public AI engineering portfolio covering serving, agents, retrieval, and evaluation.
